@@ -24,6 +24,7 @@ ShellRoot {
         Players;
         Brightness;
         LibConfig;
+        Konachan;
         Weather.reload();
 
         if (GlobalConfig.utilities.vpn.enabled)
