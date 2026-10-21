@@ -16,6 +16,11 @@ Item {
 
     required property ShellScreen screen
     property bool completed
+    readonly property real parallaxProgress: {
+        const ws = Hypr.monitorFor(root.screen)?.activeWorkspace?.id ?? 1;
+        const n = Math.max(2, Config.background.parallax.workspaces);
+        return ((ws - 1) % n) / (n - 1);
+    }
 
     Component.onCompleted: completed = true
 
@@ -88,13 +93,19 @@ Item {
     WallpaperImpl {
         id: impl
 
-        anchors.fill: parent
+        width: root.width * (1 + (Config.background.parallax.enabled ? Config.background.parallax.amount : 0))
+        height: root.height
+        x: -(width - root.width) * root.parallaxProgress
         playing: {
             if (SessionManager.locked)
                 return false;
 
             const mon = Hypr.monitorFor(root.screen);
             return !Hypr.hasFullscreenWindowOnWs(mon?.activeWorkspace) && !Hypr.hasFullscreenWindowOnWs(Hypr.specialWorkspaceFor(mon));
+        }
+
+        Behavior on x {
+            Anim {}
         }
     }
 }
