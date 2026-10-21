@@ -49,13 +49,30 @@ Variants {
                 anchors.fill: parent
                 active: Config.background.wallpaperEnabled
 
-                sourceComponent: WallpaperImpl {
-                    playing: {
-                        if (SessionManager.locked)
-                            return false;
+                sourceComponent: Item {
+                    id: wallRoot
 
-                        const mon = Hypr.monitorFor(win.screen);
-                        return !Hypr.hasFullscreenWindowOnWs(mon?.activeWorkspace) && !Hypr.hasFullscreenWindowOnWs(Hypr.specialWorkspaceFor(mon));
+                    readonly property real parallaxProgress: {
+                        const ws = Hypr.monitorFor(win.screen)?.activeWorkspace?.id ?? 1;
+                        const n = Math.max(2, Config.background.parallax.workspaces);
+                        return ((ws - 1) % n) / (n - 1);
+                    }
+
+                    WallpaperImpl {
+                        width: wallRoot.width * (1 + (Config.background.parallax.enabled ? Config.background.parallax.amount : 0))
+                        height: wallRoot.height
+                        x: -(width - wallRoot.width) * wallRoot.parallaxProgress
+                        playing: {
+                            if (SessionManager.locked)
+                                return false;
+
+                            const mon = Hypr.monitorFor(win.screen);
+                            return !Hypr.hasFullscreenWindowOnWs(mon?.activeWorkspace) && !Hypr.hasFullscreenWindowOnWs(Hypr.specialWorkspaceFor(mon));
+                        }
+
+                        Behavior on x {
+                            Anim {}
+                        }
                     }
                 }
             }
