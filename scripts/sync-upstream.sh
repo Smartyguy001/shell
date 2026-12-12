@@ -12,8 +12,8 @@ usage() {
 Usage: scripts/sync-upstream.sh [--no-push] [--skip-rebase] [--install]
        [--upstream URL] [--remote NAME]
 
-  --install   after rebuilding live, build it and `sudo cmake --install`
-              (extra CMake flags via CMAKE_ARGS, e.g. CMAKE_ARGS="-DINSTALL_QSCONFDIR=...")
+  --install   after rebuilding live, build and install it as the pacman package
+              caelestia-shell-live (packaging/arch/PKGBUILD, via `makepkg -sfi`)
 EOF
 }
 
@@ -185,10 +185,7 @@ if command -v gh >/dev/null 2>&1; then
 fi
 
 if (( install )); then
-    # shellcheck disable=SC2086
-    cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/ ${CMAKE_ARGS:-}
-    cmake --build build
-    sudo cmake --install build
+    (cd packaging/arch && makepkg -sfi)
 fi
 
 git switch "$start_branch"
