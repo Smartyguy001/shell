@@ -185,7 +185,10 @@ if command -v gh >/dev/null 2>&1; then
 fi
 
 if (( install )); then
-    (cd packaging/arch && makepkg -sfi)
+    install_rc=0
+    (cd packaging/arch && makepkg -sfi) || install_rc=$?
+    git checkout -- packaging/arch/PKGBUILD
+    (( install_rc == 0 )) || exit "$install_rc"
 fi
 
 git switch "$start_branch"
