@@ -3,7 +3,7 @@
 
 _pkgname='caelestia-shell'
 pkgname="$_pkgname-live"
-pkgver=2.5.0.r132.g0e1dbc0
+pkgver=2.6.0.r51.gd76a6b9
 pkgrel=1
 pkgdesc='The desktop shell for the Caelestia dotfiles (personal live branch)'
 arch=('x86_64')
