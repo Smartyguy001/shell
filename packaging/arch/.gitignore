@@ -1,0 +1,5 @@
+/caelestia-shell/
+/src/
+/pkg/
+*.pkg.tar*
+*.log
