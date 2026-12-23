@@ -10,6 +10,7 @@ arch=('x86_64')
 url='https://github.com/Smartyguy001/shell'
 license=('GPL-3.0-only')
 depends=(
+    'caelestia-lib'
     'caelestia-cli'
     'quickshell-git'
     'glibc'
