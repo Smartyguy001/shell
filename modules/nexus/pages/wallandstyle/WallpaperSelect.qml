@@ -11,6 +11,7 @@ import qs.components
 import qs.components.controls
 import qs.components.filedialog
 import qs.modules.nexus.common
+import qs.services
 
 PageBase {
     id: root
@@ -97,13 +98,12 @@ PageBase {
                 id: localWalls
 
                 model: {
-                    const walls = Wallpapers.model.entries;
-                    const baseDir = LibConfig.wallpapersDir;
+                    const walls = WallpaperDirs.entries;
                     const categories = {};
                     const list = [];
                     for (const w of walls) {
-                        if (w.parentDir !== baseDir) {
-                            const category = Wallpapers.categoryFor(w);
+                        if (!WallpaperDirs.isTopLevel(w)) {
+                            const category = WallpaperDirs.categoryFor(w);
                             if (category && (!(category in categories) || categories[category].name.localeCompare(w.name) > 0))
                                 categories[category] = w;
                         } else {
@@ -111,7 +111,7 @@ PageBase {
                         }
                     }
                     list.push(...Object.values(categories));
-                    list.sort((a, b) => ((a.parentDir === baseDir) - (b.parentDir === baseDir)) || a.name.localeCompare(b.name));
+                    list.sort((a, b) => (WallpaperDirs.isTopLevel(a) - WallpaperDirs.isTopLevel(b)) || a.name.localeCompare(b.name));
                     while (list.length < Config.nexus.wallpapersPerRow)
                         list.push(null);
                     return list;
@@ -129,15 +129,15 @@ PageBase {
                         if (!modelData)
                             return "";
 
-                        if (modelData.parentDir !== LibConfig.wallpapersDir) {
-                            const category = Wallpapers.categoryFor(modelData);
+                        if (!WallpaperDirs.isTopLevel(modelData)) {
+                            const category = WallpaperDirs.categoryFor(modelData);
                             return category.slice(0, 1).toUpperCase() + category.slice(1);
                         }
                         return modelData.name;
                     }
                     onClicked: {
-                        if (modelData.parentDir !== LibConfig.wallpapersDir) {
-                            root.nState.selectedWallpaperCategory = Wallpapers.categoryFor(modelData);
+                        if (!WallpaperDirs.isTopLevel(modelData)) {
+                            root.nState.selectedWallpaperCategory = WallpaperDirs.categoryFor(modelData);
                             root.nState.openSubPage(2); // Category page
                         } else {
                             Wallpapers.setWallpaper(modelData.path);

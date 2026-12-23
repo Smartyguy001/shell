@@ -163,6 +163,7 @@ or by manually copying or symlinking your image to the path.
 
 The wallpapers for the wallpaper switcher are read from `~/Pictures/Wallpapers`
 by default. To change it, modify `paths.wallpapersDir` in `~/.config/caelestia/config.json`.
+Video wallpapers are additionally read from `~/Videos/Wallpapers`; change it via `paths.videoWallpaperDir` in `~/.config/caelestia/shell.json`.
 The dynamic scheme's light/dark mode and flavour follow the wallpaper unless
 `scheme.smart.mode` or `scheme.smart.flavour` is set to `false` in the same file.
 
@@ -235,7 +236,7 @@ For example, to automatically hide the bar on the monitor named `DP-1`:
 > - `lock`: `enabled`, `enableFaceAuth`, `enableFprint`, `faceAuthProvider`, `maxFaceAuthTries`, `maxFprintTries`, `triggerFaceAuthOnWake`
 > - `nexus`: `networkRescanInterval`
 > - `notifs`: `actionOnClick`, `defaultExpireTimeout`, `expire`, `fullscreen`, `fullscreenExpireTimeout`
-> - `paths`: `lyricsDir`
+> - `paths`: `lyricsDir`, `videoWallpaperDir`
 > - `services`: `audioIncrement`, `brightnessIncrement`, `clockFormat`, `dataUnits`, `defaultPlayer`, `gpuType`, `lyricsBackend`, `maxVolume`, `playerAliases`, `sensorUnits`, `visualiserBars`, `weatherLocation`, `weatherUnits`
 > - `utilities`: `gameMode.*`, `toasts.*`, `vpn.*`
 >
@@ -944,6 +945,7 @@ For example, to automatically hide the bar on the monitor named `DP-1`:
     },
     "paths": {
         "lyricsDir": "~/Music/lyrics/",
+        "videoWallpaperDir": "~/Videos/Wallpapers",
         "sessionGif": "root:/assets/kurukuru.gif",
         "mediaGif": "root:/assets/bongocat.gif",
         "noNotifsPic": "root:/assets/dino.png",

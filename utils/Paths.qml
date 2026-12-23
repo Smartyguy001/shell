@@ -4,6 +4,7 @@ import QtQuick
 import QtCore
 import Quickshell
 import Caelestia
+import Caelestia.Config
 
 Singleton {
     id: root
@@ -15,6 +16,13 @@ Singleton {
     readonly property string state: `${Quickshell.env("XDG_STATE_HOME") || `${home}/.local/state`}/caelestia`
     readonly property string cache: `${Quickshell.env("XDG_CACHE_HOME") || `${home}/.cache`}/caelestia`
     readonly property string config: `${Quickshell.env("XDG_CONFIG_HOME") || `${home}/.config`}/caelestia`
+
+    readonly property string videowallsdir: {
+        const dir = Quickshell.env("CAELESTIA_VIDEO_WALLPAPERS_DIR") || absolutePath(GlobalConfig.paths.videoWallpaperDir);
+        const walls = LibConfig.wallpapersDir;
+        // Already covered by the wallpapers model, so don't list it twice
+        return dir === walls || dir.startsWith(`${walls}/`) ? "" : dir;
+    }
 
     function toLocalFile(path: url): string {
         path = Qt.resolvedUrl(path);

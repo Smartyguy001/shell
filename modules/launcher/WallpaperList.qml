@@ -7,6 +7,7 @@ import Caelestia.Scheme
 import qs.components.controls
 import qs.modules.launcher.items
 import qs.modules.launcher.services
+import qs.services
 
 PathView {
     id: root
@@ -54,7 +55,7 @@ PathView {
         onValuesChanged: root.currentIndex = search ? 0 : values.findIndex(w => w.path === Wallpapers.currentCommitted)
     }
 
-    Component.onCompleted: currentIndex = Wallpapers.model.entries.findIndex(w => w.path === Wallpapers.currentCommitted)
+    Component.onCompleted: currentIndex = WallpaperDirs.entries.findIndex(w => w.path === Wallpapers.currentCommitted)
     Component.onDestruction: {
         Wallpapers.reset();
         Colours.reset();
