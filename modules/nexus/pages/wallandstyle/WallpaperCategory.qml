@@ -6,6 +6,7 @@ import Caelestia.Config
 import Caelestia.Models
 import Caelestia.Scheme
 import qs.modules.nexus.common
+import qs.services
 
 PageBase {
     id: root
@@ -27,8 +28,8 @@ PageBase {
 
         Repeater {
             model: {
-                const walls = Wallpapers.model.entries.filter(w => {
-                    return Wallpapers.categoryFor(w) === root.nState.selectedWallpaperCategory;
+                const walls = WallpaperDirs.entries.filter(w => {
+                    return WallpaperDirs.categoryFor(w) === root.nState.selectedWallpaperCategory;
                 }).sort((a, b) => a.name.localeCompare(b.name));
 
                 while (walls.length < Config.nexus.wallpapersPerRow)
